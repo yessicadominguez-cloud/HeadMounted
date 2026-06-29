@@ -6,7 +6,6 @@
 <title>Detector Tablero Eléctrico</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #0a0e14;
     color: #e8eaf0;
@@ -16,7 +15,6 @@
     display: flex;
     flex-direction: column;
   }
-
   #header {
     background: #0d1117;
     border-bottom: 1px solid #00ff9d22;
@@ -26,337 +24,95 @@
     justify-content: space-between;
     flex-shrink: 0;
   }
-
-  #header .logo {
-    font-size: 13px;
-    color: #00ff9d;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: bold;
-  }
-
+  #header .logo { font-size: 13px; color: #00ff9d; letter-spacing: 3px; text-transform: uppercase; font-weight: bold; }
   #header .status-pill {
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: #1a2a1a;
-    color: #00ff9d;
-    border: 1px solid #00ff9d44;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 11px; padding: 4px 10px; border-radius: 20px;
+    background: #1a2a1a; color: #00ff9d; border: 1px solid #00ff9d44;
+    display: flex; align-items: center; gap: 6px;
   }
-
   #header .status-pill .dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #00ff9d;
-    animation: pulse 1.4s infinite;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #00ff9d; animation: pulse 1.4s infinite;
   }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  #main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    flex: 1;
-    gap: 0;
-    overflow: hidden;
-  }
-
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  #main { display: grid; grid-template-columns: 1fr 1fr; flex: 1; overflow: hidden; }
   #camera-panel {
-    position: relative;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative; background: #000;
+    display: flex; align-items: center; justify-content: center;
     border-right: 1px solid #00ff9d22;
   }
-
-  #video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
+  #video { width: 100%; height: 100%; object-fit: cover; }
   #canvas { display: none; }
-
-  #scan-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .corner {
-    position: absolute;
-    width: 24px; height: 24px;
-    border-color: #00ff9d;
-    border-style: solid;
-    opacity: 0.7;
-  }
+  #scan-overlay { position: absolute; inset: 0; pointer-events: none; }
+  .corner { position: absolute; width: 24px; height: 24px; border-color: #00ff9d; border-style: solid; opacity: 0.7; }
   .corner-tl { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
   .corner-tr { top: 16px; right: 16px; border-width: 2px 2px 0 0; }
   .corner-bl { bottom: 16px; left: 16px; border-width: 0 0 2px 2px; }
   .corner-br { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; }
-
   #scan-line {
-    position: absolute;
-    left: 16px; right: 16px;
-    height: 1px;
+    position: absolute; left: 16px; right: 16px; height: 1px;
     background: linear-gradient(90deg, transparent, #00ff9d, transparent);
-    top: 16px;
-    animation: scan 2s linear infinite;
+    top: 16px; animation: scan 2s linear infinite;
   }
-  @keyframes scan {
-    0% { top: 16px; }
-    100% { top: calc(100% - 16px); }
-  }
-
-  #cam-label {
-    position: absolute;
-    bottom: 10px; left: 12px;
-    font-size: 10px;
-    color: #00ff9d88;
-    letter-spacing: 2px;
-  }
-
+  @keyframes scan { 0% { top: 16px; } 100% { top: calc(100% - 16px); } }
+  #cam-label { position: absolute; bottom: 10px; left: 12px; font-size: 10px; color: #00ff9d88; letter-spacing: 2px; }
   #analyzing-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: #00ff9d22;
-    border: 1px solid #00ff9d55;
-    color: #00ff9d;
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: 1px;
-    display: none;
+    position: absolute; top: 12px; right: 12px;
+    background: #00ff9d22; border: 1px solid #00ff9d55;
+    color: #00ff9d; font-size: 10px; padding: 3px 8px;
+    border-radius: 4px; letter-spacing: 1px; display: none;
   }
   #analyzing-badge.active { display: block; }
-
-  #info-panel {
-    display: flex;
-    flex-direction: column;
-    background: #0a0e14;
-    overflow: hidden;
-  }
-
-  #step-section {
-    padding: 12px 14px 10px;
-    border-bottom: 1px solid #ffffff0a;
-    flex-shrink: 0;
-  }
-
-  #step-label {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #ffffff44;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  #step-number {
-    font-size: 11px;
-    color: #00ff9d88;
-    margin-bottom: 2px;
-  }
-
-  #step-text {
-    font-size: 15px;
-    color: #e8eaf0;
-    line-height: 1.3;
-    font-family: -apple-system, sans-serif;
-    font-weight: 500;
-  }
-
-  #result-section {
-    flex: 1;
-    padding: 10px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
-  }
-
-  #status-card {
-    border-radius: 8px;
-    padding: 10px 12px;
-    border: 1px solid;
-    transition: all 0.4s ease;
-  }
-
-  #status-card.ok {
-    background: #0a1f12;
-    border-color: #00ff9d44;
-  }
-  #status-card.error {
-    background: #1f0a0a;
-    border-color: #ff4d4d66;
-  }
-  #status-card.warning {
-    background: #1f170a;
-    border-color: #ffaa0066;
-  }
-  #status-card.idle {
-    background: #111520;
-    border-color: #ffffff11;
-  }
-
-  #status-icon {
-    font-size: 26px;
-    margin-bottom: 4px;
-  }
-
-  #status-title {
-    font-size: 16px;
-    font-weight: bold;
-    font-family: -apple-system, sans-serif;
-    margin-bottom: 2px;
-  }
+  #info-panel { display: flex; flex-direction: column; background: #0a0e14; overflow: hidden; }
+  #step-section { padding: 12px 14px 10px; border-bottom: 1px solid #ffffff0a; flex-shrink: 0; }
+  #step-label { font-size: 9px; letter-spacing: 3px; color: #ffffff44; text-transform: uppercase; margin-bottom: 4px; }
+  #step-number { font-size: 11px; color: #00ff9d88; margin-bottom: 2px; }
+  #step-text { font-size: 15px; color: #e8eaf0; line-height: 1.3; font-family: -apple-system, sans-serif; font-weight: 500; }
+  #result-section { flex: 1; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+  #status-card { border-radius: 8px; padding: 10px 12px; border: 1px solid; transition: all 0.4s ease; }
+  #status-card.ok { background: #0a1f12; border-color: #00ff9d44; }
+  #status-card.error { background: #1f0a0a; border-color: #ff4d4d66; }
+  #status-card.warning { background: #1f170a; border-color: #ffaa0066; }
+  #status-card.idle { background: #111520; border-color: #ffffff11; }
+  #status-icon { font-size: 26px; margin-bottom: 4px; }
+  #status-title { font-size: 16px; font-weight: bold; font-family: -apple-system, sans-serif; margin-bottom: 2px; }
   .ok #status-title { color: #00ff9d; }
   .error #status-title { color: #ff6b6b; }
   .warning #status-title { color: #ffaa00; }
   .idle #status-title { color: #ffffff55; }
-
-  #status-detail {
-    font-size: 12px;
-    color: #ffffff88;
-    font-family: -apple-system, sans-serif;
-    line-height: 1.4;
-  }
-
+  #status-detail { font-size: 12px; color: #ffffff88; font-family: -apple-system, sans-serif; line-height: 1.4; }
   #tool-card {
-    background: #111520;
-    border: 1px solid #ffffff0f;
-    border-radius: 8px;
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    background: #111520; border: 1px solid #ffffff0f;
+    border-radius: 8px; padding: 8px 12px;
+    display: flex; align-items: center; gap: 10px;
   }
-
   #tool-icon { font-size: 20px; }
-
   #tool-info { flex: 1; }
-  #tool-label {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #ffffff33;
-    text-transform: uppercase;
-  }
-  #tool-name {
-    font-size: 13px;
-    color: #e8eaf0;
-    font-family: -apple-system, sans-serif;
-    font-weight: 500;
-  }
-
-  #tool-badge {
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-family: -apple-system, sans-serif;
-  }
+  #tool-label { font-size: 9px; letter-spacing: 2px; color: #ffffff33; text-transform: uppercase; }
+  #tool-name { font-size: 13px; color: #e8eaf0; font-family: -apple-system, sans-serif; font-weight: 500; }
+  #tool-badge { font-size: 10px; padding: 2px 8px; border-radius: 4px; font-family: -apple-system, sans-serif; }
   .badge-ok { background: #00ff9d22; color: #00ff9d; border: 1px solid #00ff9d44; }
   .badge-wrong { background: #ff4d4d22; color: #ff6b6b; border: 1px solid #ff4d4d44; }
   .badge-none { background: #ffffff0f; color: #ffffff44; border: 1px solid #ffffff11; }
-
-  #next-card {
-    background: #0d1520;
-    border: 1px solid #3b82f622;
-    border-radius: 8px;
-    padding: 8px 12px;
-  }
-  #next-label {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #3b82f688;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-  }
-  #next-text {
-    font-size: 12px;
-    color: #93c5fd;
-    font-family: -apple-system, sans-serif;
-    line-height: 1.4;
-  }
-
+  #next-card { background: #0d1520; border: 1px solid #3b82f622; border-radius: 8px; padding: 8px 12px; }
+  #next-label { font-size: 9px; letter-spacing: 2px; color: #3b82f688; text-transform: uppercase; margin-bottom: 3px; }
+  #next-text { font-size: 12px; color: #93c5fd; font-family: -apple-system, sans-serif; line-height: 1.4; }
   #footer {
-    background: #0d1117;
-    border-top: 1px solid #ffffff0a;
-    padding: 8px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
+    background: #0d1117; border-top: 1px solid #ffffff0a;
+    padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
   }
-
-  #timer-bar-wrap {
-    flex: 1;
-    height: 2px;
-    background: #ffffff0f;
-    border-radius: 2px;
-    margin: 0 12px;
-    overflow: hidden;
-  }
-
-  #timer-bar {
-    height: 100%;
-    background: #00ff9d;
-    border-radius: 2px;
-    transition: width 0.1s linear;
-  }
-
-  #footer-left {
-    font-size: 10px;
-    color: #ffffff33;
-    letter-spacing: 1px;
-  }
-
-  #footer-right {
-    font-size: 10px;
-    color: #ffffff33;
-    letter-spacing: 1px;
-    text-align: right;
-  }
-
+  #timer-bar-wrap { flex: 1; height: 2px; background: #ffffff0f; border-radius: 2px; margin: 0 12px; overflow: hidden; }
+  #timer-bar { height: 100%; background: #00ff9d; border-radius: 2px; transition: width 0.1s linear; }
+  #footer-left { font-size: 10px; color: #ffffff33; letter-spacing: 1px; }
+  #footer-right { font-size: 10px; color: #ffffff33; letter-spacing: 1px; text-align: right; }
   #start-btn {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #000000cc;
-    z-index: 10;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 8px;
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #000000cc; z-index: 10; cursor: pointer;
+    flex-direction: column; gap: 8px;
   }
-
   #start-btn .btn-icon { font-size: 36px; }
-  #start-btn .btn-text {
-    font-size: 12px;
-    color: #00ff9d;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-
-  #error-msg {
-    position: absolute;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: #000;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 5;
-  }
-  #error-msg p { font-size: 11px; color: #ff6b6b; text-align: center; padding: 0 20px; }
+  #start-btn .btn-text { font-size: 12px; color: #00ff9d; letter-spacing: 3px; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -370,11 +126,9 @@
 </div>
 
 <div id="main">
-
   <div id="camera-panel">
     <video id="video" autoplay playsinline muted></video>
     <canvas id="canvas"></canvas>
-
     <div id="scan-overlay">
       <div class="corner corner-tl"></div>
       <div class="corner corner-tr"></div>
@@ -382,36 +136,26 @@
       <div class="corner corner-br"></div>
       <div id="scan-line"></div>
     </div>
-
     <div id="analyzing-badge">ANALIZANDO...</div>
     <div id="cam-label">CAM ● LIVE</div>
-
     <div id="start-btn" onclick="startCamera()">
       <div class="btn-icon">📷</div>
       <div class="btn-text">Toca para iniciar</div>
     </div>
-
-    <div id="error-msg">
-      <p>No se pudo acceder a la cámara.<br>Verifica los permisos del navegador.</p>
-    </div>
   </div>
 
   <div id="info-panel">
-
     <div id="step-section">
       <div id="step-label">Paso actual</div>
       <div id="step-number">PASO 1 / 6</div>
       <div id="step-text">Esperando inicio de cámara...</div>
     </div>
-
     <div id="result-section">
-
       <div id="status-card" class="idle">
         <div id="status-icon">🔍</div>
         <div id="status-title">Sin análisis</div>
         <div id="status-detail">Inicia la cámara para comenzar la detección automática.</div>
       </div>
-
       <div id="tool-card">
         <div id="tool-icon">🔧</div>
         <div id="tool-info">
@@ -420,239 +164,167 @@
         </div>
         <div id="tool-badge" class="badge-none">—</div>
       </div>
-
       <div id="next-card">
         <div id="next-label">Siguiente paso</div>
         <div id="next-text">El sistema te guiará automáticamente.</div>
       </div>
-
     </div>
   </div>
-
 </div>
 
 <div id="footer">
   <div id="footer-left">ANÁLISIS AUTO</div>
-  <div id="timer-bar-wrap">
-    <div id="timer-bar" style="width:100%"></div>
-  </div>
-  <div id="footer-right" id="countdown">3.0s</div>
+  <div id="timer-bar-wrap"><div id="timer-bar" style="width:100%"></div></div>
+  <div id="footer-right">4.0s</div>
 </div>
 
 <script>
-const STEPS = [
-  {
-    num: 1, total: 6,
-    text: "Verifica que el tablero esté desenergizado y coloca bloqueo LOTO",
-    tool_needed: "candado o tarjeta LOTO",
-    next: "Abre la puerta del tablero y revisa visualmente los breakers"
-  },
-  {
-    num: 2, total: 6,
-    text: "Inspección visual general del tablero: busca quemaduras, cables sueltos o daños",
-    tool_needed: "linterna o lámpara",
-    next: "Toma lectura de voltaje en los terminales principales"
-  },
-  {
-    num: 3, total: 6,
-    text: "Mide el voltaje en bornes de entrada con el multímetro",
-    tool_needed: "multímetro",
-    next: "Revisa continuidad en cada breaker individualmente"
-  },
-  {
-    num: 4, total: 6,
-    text: "Verifica apriete de tornillos en todas las conexiones con desarmador",
-    tool_needed: "desarmador",
-    next: "Documenta lecturas y cierra el tablero"
-  },
-  {
-    num: 5, total: 6,
-    text: "Verifica el estado de los fusibles con pinza amperimétrica",
-    tool_needed: "pinza amperimétrica",
-    next: "Re-energiza el tablero y confirma operación normal"
-  },
-  {
-    num: 6, total: 6,
-    text: "Re-energiza y confirma lectura de voltaje normal en salidas",
-    tool_needed: "multímetro",
-    next: "Proceso completado — genera reporte de inspección"
+  // ⚠️ Cambia esta IP por la de tu compu si es diferente
+  const SERVER_URL = 'http://192.168.20.21:3000';
+
+  const STEPS = [
+    { num:1, total:6, text:"Verifica que el tablero esté desenergizado y coloca bloqueo LOTO", tool_needed:"candado o tarjeta LOTO", next:"Abre la puerta del tablero y revisa visualmente los breakers" },
+    { num:2, total:6, text:"Inspección visual general: busca quemaduras, cables sueltos o daños", tool_needed:"linterna o lámpara", next:"Toma lectura de voltaje en los terminales principales" },
+    { num:3, total:6, text:"Mide el voltaje en bornes de entrada con el multímetro", tool_needed:"multímetro", next:"Revisa continuidad en cada breaker individualmente" },
+    { num:4, total:6, text:"Verifica apriete de tornillos en todas las conexiones con desarmador", tool_needed:"desarmador", next:"Documenta lecturas y cierra el tablero" },
+    { num:5, total:6, text:"Verifica el estado de los fusibles con pinza amperimétrica", tool_needed:"pinza amperimétrica", next:"Re-energiza el tablero y confirma operación normal" },
+    { num:6, total:6, text:"Re-energiza y confirma lectura de voltaje normal en salidas", tool_needed:"multímetro", next:"Proceso completado — genera reporte de inspección" }
+  ];
+
+  let currentStep = 0;
+  let analysisActive = false;
+  let nextAnalysisIn = 4000;
+  let timerStart = null;
+  let timerIntervalId = null;
+
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  function updateStepUI() {
+    const s = STEPS[currentStep];
+    document.getElementById('step-number').textContent = `PASO ${s.num} / ${s.total}`;
+    document.getElementById('step-text').textContent = s.text;
+    document.getElementById('next-text').textContent = s.next;
   }
-];
 
-let currentStep = 0;
-let intervalId = null;
-let timerIntervalId = null;
-let analysisActive = false;
-let nextAnalysisIn = 4000;
-let timerStart = null;
-
-const video = document.getElementById('video');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-
-function updateStepUI() {
-  const s = STEPS[currentStep];
-  document.getElementById('step-number').textContent = `PASO ${s.num} / ${s.total}`;
-  document.getElementById('step-text').textContent = s.text;
-  document.getElementById('next-text').textContent = s.next;
-}
-
-async function startCamera() {
-  document.getElementById('start-btn').style.display = 'none';
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
-    });
-    video.srcObject = stream;
-    await video.play();
-    document.getElementById('status-text').textContent = 'ACTIVO';
-    analysisActive = true;
-    updateStepUI();
-    startAutoCapture();
-  } catch (e) {
+  async function startCamera() {
     document.getElementById('start-btn').style.display = 'none';
-    const em = document.getElementById('error-msg');
-    em.style.display = 'flex';
-    em.querySelector('p').textContent = 'No se pudo acceder a la cámara: ' + e.message;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
+      });
+      video.srcObject = stream;
+      await video.play();
+      document.getElementById('status-text').textContent = 'ACTIVO';
+      analysisActive = true;
+      updateStepUI();
+      timerStart = Date.now();
+      startTimerBar();
+      setTimeout(captureAndAnalyze, nextAnalysisIn);
+    } catch(e) {
+      document.getElementById('start-btn').querySelector('.btn-text').textContent = 'ERROR DE CÁMARA';
+    }
   }
-}
 
-function startAutoCapture() {
-  timerStart = Date.now();
-  startTimerBar();
-  setTimeout(captureAndAnalyze, nextAnalysisIn);
-}
+  function startTimerBar() {
+    if (timerIntervalId) clearInterval(timerIntervalId);
+    timerStart = Date.now();
+    const bar = document.getElementById('timer-bar');
+    const footerRight = document.getElementById('footer-right');
+    timerIntervalId = setInterval(() => {
+      const elapsed = Date.now() - timerStart;
+      const remaining = Math.max(0, nextAnalysisIn - elapsed);
+      bar.style.width = ((remaining / nextAnalysisIn) * 100).toFixed(1) + '%';
+      footerRight.textContent = (remaining / 1000).toFixed(1) + 's';
+      if (remaining <= 0) clearInterval(timerIntervalId);
+    }, 80);
+  }
 
-function startTimerBar() {
-  if (timerIntervalId) clearInterval(timerIntervalId);
-  timerStart = Date.now();
-  const bar = document.getElementById('timer-bar');
-  const footerRight = document.getElementById('footer-right');
-  timerIntervalId = setInterval(() => {
-    const elapsed = Date.now() - timerStart;
-    const remaining = Math.max(0, nextAnalysisIn - elapsed);
-    const pct = (remaining / nextAnalysisIn) * 100;
-    bar.style.width = pct.toFixed(1) + '%';
-    footerRight.textContent = (remaining / 1000).toFixed(1) + 's';
-    if (remaining <= 0) clearInterval(timerIntervalId);
-  }, 80);
-}
+  async function captureAndAnalyze() {
+    if (!analysisActive) return;
+    const badge = document.getElementById('analyzing-badge');
+    badge.classList.add('active');
 
-async function captureAndAnalyze() {
-  if (!analysisActive) return;
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imageData = canvas.toDataURL('image/jpeg', 0.75).split(',')[1];
 
-  const badge = document.getElementById('analyzing-badge');
-  badge.classList.add('active');
+    const step = STEPS[currentStep];
 
-  canvas.width = video.videoWidth || 640;
-  canvas.height = video.videoHeight || 480;
-  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-  const imageData = canvas.toDataURL('image/jpeg', 0.75).split(',')[1];
-
-  const step = STEPS[currentStep];
-
-  const systemPrompt = `Eres un sistema de asistencia para mantenimiento de tableros eléctricos industriales.
-Analiza la imagen de la cámara del técnico y responde SOLO en JSON con este formato exacto:
+    const prompt = `Eres un sistema de asistencia para mantenimiento de tableros eléctricos industriales.
+Analiza la imagen y responde SOLO en JSON con este formato exacto (sin markdown, sin texto extra):
 {
   "status": "ok" | "warning" | "error",
-  "status_title": "texto corto (máx 4 palabras)",
-  "status_detail": "descripción breve de lo que ves y si es correcto para este paso (máx 20 palabras)",
-  "tool_detected": "nombre de la herramienta que se ve, o 'ninguna' si no hay",
-  "tool_icon": "un emoji que represente la herramienta",
+  "status_title": "texto corto máx 4 palabras",
+  "status_detail": "descripción breve de lo que ves y si es correcto para este paso, máx 20 palabras",
+  "tool_detected": "nombre de la herramienta visible, o ninguna",
+  "tool_icon": "emoji que represente la herramienta",
   "tool_correct": true | false | null,
   "advance_step": true | false
 }
 El técnico está en el PASO ${step.num}: "${step.text}".
-La herramienta esperada es: ${step.tool_needed}.
-Si hay algo peligroso o incorrecto, usa status "error".
-Si está correcto pero hay algo a mejorar, usa "warning".
-Si todo está bien, usa "ok".
-Si el paso parece completado correctamente, pon advance_step: true.
-Responde SOLO el JSON, sin texto adicional.`;
+Herramienta esperada: ${step.tool_needed}.
+Si hay algo peligroso usa status error. Si está correcto usa ok. Si hay algo a mejorar usa warning.
+Si el paso parece completado correctamente pon advance_step true.`;
 
-  try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 300,
-        system: systemPrompt,
-        messages: [{
-          role: 'user',
-          content: [{
-            type: 'image',
-            source: { type: 'base64', media_type: 'image/jpeg', data: imageData }
-          }, {
-            type: 'text',
-            text: `Analiza esta imagen. Paso actual: ${step.num}. Herramienta esperada: ${step.tool_needed}`
-          }]
-        }]
-      })
-    });
+    const body = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: "image/jpeg", data: imageData } }
+        ]
+      }]
+    };
 
-    const data = await resp.json();
-    const raw = data.content?.[0]?.text || '{}';
-    const clean = raw.replace(/```json|```/g, '').trim();
-    const result = JSON.parse(clean);
-    renderResult(result);
+    try {
+      const resp = await fetch(SERVER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await resp.json();
+      const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const clean = raw.replace(/```json|```/g, '').trim();
+      const result = JSON.parse(clean);
+      renderResult(result);
 
-    if (result.advance_step && currentStep < STEPS.length - 1) {
-      setTimeout(() => {
-        currentStep++;
-        updateStepUI();
-      }, 1500);
+      if (result.advance_step && currentStep < STEPS.length - 1) {
+        setTimeout(() => { currentStep++; updateStepUI(); }, 1500);
+      }
+    } catch(e) {
+      document.getElementById('status-detail').textContent = 'Error de conexión con el servidor local.';
     }
 
-  } catch (e) {
-    renderFallback();
+    badge.classList.remove('active');
+    timerStart = Date.now();
+    startTimerBar();
+    setTimeout(captureAndAnalyze, nextAnalysisIn);
   }
 
-  badge.classList.remove('active');
-  timerStart = Date.now();
-  startTimerBar();
-  setTimeout(captureAndAnalyze, nextAnalysisIn);
-}
-
-function renderResult(r) {
-  const card = document.getElementById('status-card');
-  card.className = 'idle';
-  void card.offsetWidth;
-  card.className = r.status || 'idle';
-
-  document.getElementById('status-icon').textContent =
-    r.status === 'ok' ? '✅' : r.status === 'error' ? '🚨' : r.status === 'warning' ? '⚠️' : '🔍';
-  document.getElementById('status-title').textContent = r.status_title || '—';
-  document.getElementById('status-detail').textContent = r.status_detail || '—';
-
-  document.getElementById('tool-icon').textContent = r.tool_icon || '🔧';
-  document.getElementById('tool-name').textContent = r.tool_detected || '—';
-
-  const badge = document.getElementById('tool-badge');
-  if (r.tool_detected === 'ninguna' || !r.tool_detected) {
-    badge.className = 'badge-none';
-    badge.textContent = 'N/D';
-  } else if (r.tool_correct === true) {
-    badge.className = 'badge-ok';
-    badge.textContent = 'Correcta';
-  } else if (r.tool_correct === false) {
-    badge.className = 'badge-wrong';
-    badge.textContent = 'Incorrecta';
-  } else {
-    badge.className = 'badge-none';
-    badge.textContent = '—';
+  function renderResult(r) {
+    const card = document.getElementById('status-card');
+    card.className = r.status || 'idle';
+    document.getElementById('status-icon').textContent =
+      r.status === 'ok' ? '✅' : r.status === 'error' ? '🚨' : r.status === 'warning' ? '⚠️' : '🔍';
+    document.getElementById('status-title').textContent = r.status_title || '—';
+    document.getElementById('status-detail').textContent = r.status_detail || '—';
+    document.getElementById('tool-icon').textContent = r.tool_icon || '🔧';
+    document.getElementById('tool-name').textContent = r.tool_detected || '—';
+    const badge = document.getElementById('tool-badge');
+    if (!r.tool_detected || r.tool_detected === 'ninguna') {
+      badge.className = 'badge-none'; badge.textContent = 'N/D';
+    } else if (r.tool_correct === true) {
+      badge.className = 'badge-ok'; badge.textContent = 'Correcta';
+    } else if (r.tool_correct === false) {
+      badge.className = 'badge-wrong'; badge.textContent = 'Incorrecta';
+    } else {
+      badge.className = 'badge-none'; badge.textContent = '—';
+    }
+    document.getElementById('status-text').textContent =
+      r.status === 'ok' ? 'CORRECTO' : r.status === 'error' ? 'ALERTA' : r.status === 'warning' ? 'ATENCIÓN' : 'ACTIVO';
   }
-
-  document.getElementById('status-text').textContent =
-    r.status === 'ok' ? 'CORRECTO' : r.status === 'error' ? 'ALERTA' : r.status === 'warning' ? 'ATENCIÓN' : 'ACTIVO';
-}
-
-function renderFallback() {
-  document.getElementById('status-card').className = 'warning';
-  document.getElementById('status-icon').textContent = '⚠️';
-  document.getElementById('status-title').textContent = 'Sin respuesta';
-  document.getElementById('status-detail').textContent = 'Error de conexión. Reintentando...';
-}
 </script>
 </body>
 </html>
